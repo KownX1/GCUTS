@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gcuts Anaheim — Premium Barbershop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C8943A;
+    --gold-light: #E8C07A;
+    --cream: #F7F2EA;
+    --ink: #1A1410;
+    --ink-soft: #3D3028;
+    --smoke: #8A7D6E;
+    --rule: rgba(200,148,58,0.25);
+    --card-bg: #FDFAF5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(247,242,234,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-book {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    color: var(--cream);
+  }
+  .nav-book:hover { background: var(--gold); color: var(--ink) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 6rem 4rem 6rem 6rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--smoke);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-ctas { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 1rem 2.25rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 0.85rem; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-right {
+    position: relative;
+    height: 100vh;
+    background: var(--ink-soft);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--gold) 0, var(--gold) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 20px 20px;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 3rem; right: 3rem;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .badge-star {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+  }
+  .badge-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,242,234,0.6);
+  }
+  .hero-card {
+    position: relative;
+    z-index: 2;
+    background: var(--card-bg);
+    padding: 2rem 2.5rem;
+    width: 100%;
+    border-top: 3px solid var(--gold);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+  .hero-stat {}
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--smoke);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 6rem; }
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--ink); }
+  .services .section-tag { color: var(--gold); }
+  .services .section-heading { color: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 3rem;
+    border: 1.5px solid var(--rule);
+  }
+  .service-card {
+    background: rgba(247,242,234,0.04);
+    padding: 2.5rem;
+    border-right: 1.5px solid rgba(200,148,58,0.15);
+    border-bottom: 1.5px solid rgba(200,148,58,0.15);
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: rgba(200,148,58,0.08); }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.25rem;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(247,242,234,0.45);
+  }
+  .service-price {
+    margin-top: 1.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    padding: 6rem;
+    background: var(--cream);
+  }
+  .about-visual {
+    position: relative;
+    height: 500px;
+    background: var(--ink-soft);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-visual-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .about-scissors {
+    font-size: 6rem;
+    display: block;
+    margin-bottom: 1rem;
+    filter: invert(1) sepia(1) hue-rotate(10deg) saturate(1.5) brightness(0.8);
+    opacity: 0.8;
+  }
+  .about-visual-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(247,242,234,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .about-visual-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--gold);
+  }
+  .about-pattern {
+    position: absolute; inset: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--gold) 0, var(--gold) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 16px 16px;
+  }
+  .about p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--smoke);
+    margin-bottom: 1.5rem;
+  }
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .highlight {
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .highlight-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+  }
+  .highlight-sub {
+    font-size: 0.82rem;
+    color: var(--smoke);
+  }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--card-bg); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--cream);
+    padding: 2rem;
+    border-radius: 2px;
+    border-top: 2px solid var(--gold);
+    position: relative;
+  }
+  .review-stars { color: var(--gold); margin-bottom: 1.25rem; font-size: 1rem; letter-spacing: 0.1em; }
+  .review-text {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .review-author {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .review-date {
+    font-size: 0.75rem;
+    color: var(--smoke);
+    margin-top: 0.2rem;
+  }
+
+  /* ── LOCATION ── */
+  .location-bar {
+    background: var(--gold);
+    padding: 4rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3rem;
+  }
+  .location-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .loc-item-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+    opacity: 0.7;
+  }
+  .loc-item-val {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .loc-book-btn {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.1rem 2.5rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .loc-book-btn:hover { background: var(--ink-soft); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(247,242,234,0.5);
+    padding: 3rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  footer a { color: rgba(247,242,234,0.5); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1      { animation-delay: 0.25s; }
+  .hero-sub     { animation-delay: 0.4s; }
+  .hero-ctas    { animation-delay: 0.55s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 300px; }
+    .hero-left { padding: 2.5rem 1.5rem; }
+    section, .about, .location-bar, footer { padding: 3rem 1.5rem; }
+    .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .location-bar { grid-template-columns: 1fr; }
+    .location-details { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">G<span>cuts</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Visit</a></li>
+    <li><a href="https://booksy.com" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Anaheim, California</div>
+    <h1>The Art of a<br><em>Perfect Cut</em></h1>
+    <p class="hero-sub">Where every visit ends with a fresh feeling and every client leaves looking their absolute best. Precision cuts, fair prices, welcoming atmosphere.</p>
+    <div class="hero-ctas">
+      <a href="https://booksy.com" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-ghost">See Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-badge">
+      <span class="badge-num">5.0</span>
+      <span class="badge-star">★★★★★</span>
+      <span class="badge-label">175 Reviews</span>
+    </div>
+    <div class="hero-card">
+      <div class="hero-stat">
+        <div class="hero-stat-num">175</div>
+        <div class="hero-stat-label">5-Star Reviews</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5.0</div>
+        <div class="hero-stat-label">Google Rating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">Open</div>
+        <div class="hero-stat-label">Until 9 PM Daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-heading" style="color: var(--cream);">Crafted for<br>Every Client</h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Haircut &amp; Style</div>
+      <div class="service-desc">Clean lines, sharp fades, and personalized style for every head shape and hair type. Always precise, never rushed.</div>
+      <div class="service-price">Ask for pricing</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Beard Trim</div>
+      <div class="service-desc">Sculpted edges and defined lines that complement your face. From full beards to sharp goatees.</div>
+      <div class="service-price">Ask for pricing</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Fade</div>
+      <div class="service-desc">Skin fades, low fades, mid fades — executed with the attention to detail that keeps clients coming back.</div>
+      <div class="service-price">Ask for pricing</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Kids' Cuts</div>
+      <div class="service-desc">A patient, welcoming environment for younger guests — including children with sensory sensitivities and autism. Every child is treated with care.</div>
+      <div class="service-price">Ask for pricing</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Full Grooming</div>
+      <div class="service-desc">Haircut and beard trim combo for a complete look from head to chin. Walk in, walk out feeling new.</div>
+      <div class="service-price">Ask for pricing</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Book Online</div>
+      <div class="service-desc">Reserve your spot in advance on Booksy. Skip the wait and lock in your preferred barber — Ace or Hamzeh.</div>
+      <div class="service-price"><a href="https://booksy.com" style="color: var(--gold); text-decoration: none;">booksy.com →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-pattern"></div>
+    <div class="about-visual-inner">
+      <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="45" cy="45" r="44" stroke="#C8943A" stroke-width="1.5" stroke-opacity="0.5"/>
+        <text x="45" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#C8943A" opacity="0.8">✂</text>
+      </svg>
+      <div class="about-visual-text" style="margin-top: 1.5rem; color: rgba(247,242,234,0.3);">Est. Anaheim, CA</div>
+    </div>
+    <div class="about-visual-accent"></div>
+  </div>
+  <div>
+    <div class="section-tag">About Gcuts</div>
+    <h2 class="section-heading">More Than a<br>Haircut</h2>
+    <div class="divider"></div>
+    <p>Gcuts is a neighborhood barbershop in the heart of Anaheim that's earned a 5.0 rating across 175 reviews by doing one thing exceptionally well: caring about every single client who walks through the door.</p>
+    <p>Barbers Ace and Hamzeh bring precision, pride, and personality to every cut. The shop is clean, the atmosphere is welcoming, and nothing ever feels rushed — because great work takes the time it takes.</p>
+    <p>Gcuts is also known for being an inclusive space for children with autism and sensory sensitivities, making it a trusted spot for families throughout Anaheim.</p>
+    <div class="about-highlights">
+      <div class="highlight">
+        <div class="highlight-title">Welcoming Atmosphere</div>
+        <div class="highlight-sub">Clean, relaxed, and community-focused</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Autism-Friendly</div>
+        <div class="highlight-sub">Patient, caring service for every child</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Fair Prices</div>
+        <div class="highlight-sub">Quality cuts at honest rates</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Ask for Ace &amp; Hamzeh</div>
+        <div class="highlight-sub">Two skilled barbers, one great shop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-tag">What Clients Say</div>
+  <h2 class="section-heading">5.0 Stars,<br>175 Reviews</h2>
+  <div class="divider"></div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I always walk out feeling fresh, and the prices are super fair for the quality. I've had consistently great experiences — the attention to detail is always on point, and the cuts come out clean and sharp every time."</p>
+      <div class="review-author">Josh G.</div>
+      <div class="review-date">5 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I won't get a haircut anywhere else now except here. It is also good to support your local small businesses. Thank you for making a wonderful haircut experience well worth the price. Ask for Ace or Hamzeh."</p>
+      <div class="review-author">Aleyyan H.</div>
+      <div class="review-date">8 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excellent service and great atmosphere. You can tell pride is taken in the work, and nothing feels rushed. This is the kind of neighborhood barbershop that deserves every bit of its reputation."</p>
+      <div class="review-author">Verified Client</div>
+      <div class="review-date">Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION BAR -->
+<div class="location-bar" id="location">
+  <div class="location-details">
+    <div class="loc-item">
+      <div class="loc-item-label">Address</div>
+      <div class="loc-item-val">1300 S Euclid St Unit Q<br>Anaheim, CA 92802</div>
+    </div>
+    <div class="loc-item">
+      <div class="loc-item-label">Hours</div>
+      <div class="loc-item-val">Open Daily<br>Closes 9 PM</div>
+    </div>
+    <div class="loc-item">
+      <div class="loc-item-label">Contact</div>
+      <div class="loc-item-val"><a href="tel:6577081002" style="color: var(--ink); text-decoration: none;">(657) 708-1002</a><br><a href="https://booksy.com" style="color: var(--ink-soft); text-decoration: none; font-size: 0.9rem;">booksy.com</a></div>
+    </div>
+  </div>
+  <a href="https://booksy.com" class="loc-book-btn">Book Your Visit</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">G<span>cuts</span> <span style="font-family: 'DM Sans'; font-weight: 300; font-size: 0.9rem; color: rgba(247,242,234,0.4);">Anaheim</span></div>
+  <div>
+    <a href="https://www.instagram.com" style="margin-right: 1.5rem;">Instagram</a>
+    <a href="https://booksy.com" style="margin-right: 1.5rem;">Booksy</a>
+    <a href="tel:6577081002">(657) 708-1002</a>
+  </div>
+  <div>© 2025 Gcuts Anaheim. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
